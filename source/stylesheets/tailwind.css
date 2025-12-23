@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+@source "../**/*.{html,erb,md}";
+@source "../layouts/**/*.{erb}";

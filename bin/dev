@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Tailwind watcher (rebuilds on template/CSS changes)
+bundle exec tailwindcss -i ./source/stylesheets/tailwind.css -o ./source/stylesheets/tailwind-built.css -w &
+TAILWIND_PID=$!
+
+# Ensure we clean up Tailwind when Middleman stops
+cleanup() { kill "$TAILWIND_PID" 2>/dev/null || true; }
+trap cleanup EXIT
+
+# Middleman server
+bundle exec middleman server
